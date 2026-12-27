@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2874f0">
+  <meta name="description" content="A polished, responsive Flipkart-style shopping homepage built with pure HTML and CSS — featuring top electronics, fashion, beauty and home essentials.">
+  <title>Flipkart Clone | Online Shopping for Electronics, Fashion &amp; More</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/hero-mivi.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <!-- ===== SVG icon sprite ===== -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6"/>
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M6 11l6-6 6 6"/>
+    </symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9.5" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>
+      <path d="M2.5 3.5h2.8l2.3 11a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.25L21 7H6.2"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/>
+    </symbol>
+    <symbol id="i-orders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8.5 12 4l8 4.5v8L12 21l-8-4.5v-8Z"/><path d="m4 8.5 8 4.5 8-4.5M12 13v8"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20s-7.5-4.4-7.5-10.1A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.5C19.5 15.6 12 20 12 20Z"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45 6.2 20.5l1.1-6.47L2.6 9.45l6.5-.95L12 2.6Z"/>
+    </symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M11 2.2c.6 5 2.3 7.1 7.3 9.1-5 2-6.7 4.1-7.3 9.1-.6-5-2.3-7.1-7.3-9.1 5-2 6.7-4.1 7.3-9.1Z"/>
+      <path d="M19 14.8c.26 2.15.98 3.05 3.1 3.9-2.12.85-2.84 1.75-3.1 3.9-.26-2.15-.98-3.05-3.1-3.9 2.12-.85 2.84-1.75 3.1-3.9Z"/>
+    </symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5S10.8 4 8.2 4a2.3 2.3 0 0 0 0 4.5H12Zm0 0S13.2 4 15.8 4a2.3 2.3 0 0 1 0 4.5H12Z"/>
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.9 2.1c-1 .7-1.5 1.2-1.5 2.4"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4 19.5h16"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 9.5a6 6 0 0 0-12 0c0 6-2.5 6.5-2.5 7.5h17c0-1-2.5-1.5-2.5-7.5Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>
+    </symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m4 10 11-5v14L4 14v-4Z"/><path d="M15 9.5a3.2 3.2 0 0 1 0 5M6.5 14.5 8 20h2.5l-1-5"/>
+    </symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M13.2 2 4.3 13.4c-.3.4 0 .9.5.9h5.4l-1.4 7.2c-.1.6.7.9 1 .4l8.9-11.4c.3-.4 0-.9-.5-.9h-5.4l1.5-6.7c.1-.6-.7-.9-1.1-.4Z"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>
+    </symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="5" width="16" height="10.5" rx="1.6"/><path d="M2 18.5h20"/>
+    </symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8.5 4 4 6.8l2.2 4 2.3-1.2V20h7V9.6l2.3 1.2 2.2-4L15.5 4a3.8 3.8 0 0 1-7 0Z"/>
+    </symbol>
+    <symbol id="i-sofa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 11v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z"/><path d="M5 18v2M19 18v2"/>
+    </symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5.5 8h13l1 12h-15l1-12Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m3 11 9-8 9 8"/><path d="M5.5 9.5V20h13V9.5M9.8 20v-5.5h4.4V20"/>
+    </symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M14 8.5V7c0-.8.5-1 1-1h2.5V2.5H15c-3 0-4.5 2-4.5 4.5v1.5H8V12h2.5v9.5H14V12h2.8l.5-3.5H14Z"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M4 4l7 8.8L4.5 20H7l5.1-5.8L16 20h4l-7.3-9.2L19.5 4H17l-4.6 5.3L8.5 4H4Z"/>
+    </symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M21.5 7.2a2.6 2.6 0 0 0-1.8-1.8C18 5 12 5 12 5s-6 0-7.7.4A2.6 2.6 0 0 0 2.5 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .5 4.8 2.6 2.6 0 0 0 1.8 1.8C6 19 12 19 12 19s6 0 7.7-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.5-4.8ZM10 15V9l5 3-5 3Z"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-top">
+      <a class="brand" href="#top" aria-label="Flipkart home">
+        <span class="brand-name">Flipkart</span>
+        <span class="brand-tag">Explore <em>Plus</em><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
+      </a>
+
+      <form class="search" role="search" action="#top" method="get">
+        <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="sr-only" for="site-search">Search for products, brands and more</label>
+        <input id="site-search" name="q" type="search" placeholder="Search for products, brands and more" autocomplete="off">
+        <button type="submit" aria-label="Search">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+      </form>
+
+      <nav class="header-actions" aria-label="Account and shopping">
+        <div class="dropdown login-dropdown">
+          <button type="button" class="login-btn" aria-haspopup="true">Login</button>
+          <div class="dropdown-menu login-menu">
+            <div class="dropdown-panel">
+              <div class="login-panel-top">
+                <span>New customer?</span>
+                <a href="#top">Sign Up</a>
+              </div>
+              <ul class="menu-list">
+                <li><a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>My Profile</a></li>
+                <li><a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>Flipkart Plus Zone</a></li>
+                <li><a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-orders"/></svg>Orders</a></li>
+                <li><a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Wishlist</a></li>
+                <li><a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>Rewards</a></li>
+                <li><a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg>Gift Cards</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <a class="header-link seller-link" href="#top">Become a Seller</a>
+
+        <div class="dropdown more-dropdown">
+          <button type="button" class="more-btn" aria-haspopup="true">
+            More <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="dropdown-menu more-menu">
+            <div class="dropdown-panel">
+              <ul class="menu-list">
+                <li><a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Notification Preferences</a></li>
+                <li><a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>24x7 Customer Care</a></li>
+                <li><a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-megaphone"/></svg>Advertise on Flipkart</a></li>
+                <li><a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download App</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <a class="cart-link" href="#top" aria-label="Shopping cart">
+          <svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>
+          <span>Cart</span>
+        </a>
+      </nav>
+    </div>
+
+    <nav class="cat-nav" aria-label="Shop categories">
+      <div class="container cat-nav-inner">
+        <a href="#top" class="is-active" aria-current="page">For You</a>
+        <a href="#electronics">Electronics</a>
+        <a href="#home-kitchen">TVs &amp; Appliances</a>
+        <a href="#fashion">Men</a>
+        <a href="#fashion">Women</a>
+        <a href="#beauty-toys">Baby &amp; Kids</a>
+        <a href="#home-kitchen">Home &amp; Furniture</a>
+        <a href="#fashion">Sports</a>
+        <a href="#beauty-toys">Books &amp; More</a>
+        <a href="#beauty-toys">Toys</a>
+        <a href="#fashion">2 Wheelers</a>
+        <a href="#beauty-toys">Grocery</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1 class="sr-only">Flipkart clone — shop electronics, fashion, beauty, toys and home essentials</h1>
+
+    <!-- ===== Hero ===== -->
+    <section class="container hero" aria-label="Featured offers and categories">
+
+      <!-- Category sidebar -->
+      <aside class="hero-sidebar" aria-label="Shop by category">
+        <div class="sidebar-head">
+          <span class="sidebar-eyebrow">Discover</span>
+          <p class="sidebar-heading">Shop by category</p>
+        </div>
+        <ul class="sidebar-list">
+          <li>
+            <a href="#electronics">
+              <span class="cat-icon cat-blue"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+              <span>Mobiles &amp; Accessories</span>
+              <svg class="icon cat-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#electronics">
+              <span class="cat-icon cat-violet"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg></span>
+              <span>Electronics</span>
+              <svg class="icon cat-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#fashion">
+              <span class="cat-icon cat-pink"><svg class="icon" aria-hidden="true"><use href="#i-shirt"/></svg></span>
+              <span>Fashion</span>
+              <svg class="icon cat-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#home-kitchen">
+              <span class="cat-icon cat-orange"><svg class="icon" aria-hidden="true"><use href="#i-sofa"/></svg></span>
+              <span>Home &amp; Furniture</span>
+              <svg class="icon cat-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#beauty-toys">
+              <span class="cat-icon cat-teal"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+              <span>Beauty &amp; Toys</span>
+              <svg class="icon cat-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#beauty-toys">
+              <span class="cat-icon cat-green"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></span>
+              <span>Grocery</span>
+              <svg class="icon cat-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </a>
+          </li>
+        </ul>
+        <a class="sidebar-more" href="#electronics">
+          <span>Explore all categories</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+      </aside>
+
+      <!-- CSS-only hero carousel -->
+      <div class="hero-slider" role="region" aria-roledescription="carousel" aria-label="Top offers">
+        <input class="sr-only" type="radio" name="hero-slide" id="hero-1" checked aria-label="Slide 1 of 4: MIVI One 5G">
+        <input class="sr-only" type="radio" name="hero-slide" id="hero-2" aria-label="Slide 2 of 4: Samsung Galaxy Book6">
+        <input class="sr-only" type="radio" name="hero-slide" id="hero-3" aria-label="Slide 3 of 4: Adidas running shoes">
+        <input class="sr-only" type="radio" name="hero-slide" id="hero-4" aria-label="Slide 4 of 4: Toys and more">
+
+        <div class="hero-slides">
+          <a class="hero-slide" href="#electronics">
+            <img src="assets/hero-mivi.webp" width="1599" height="780" alt="Year End Sale — MIVI One 5G from ₹13,999 with up to 8 GB RAM and 128 GB storage">
+          </a>
+          <a class="hero-slide" href="#electronics">
+            <img src="assets/hero-samsung.webp" width="1599" height="780" alt="Samsung Galaxy Book6 from ₹88,990 — power your possibilities" loading="lazy">
+          </a>
+          <a class="hero-slide" href="#fashion">
+            <img src="assets/hero-adidas.webp" width="1599" height="780" alt="Adidas — power every step, minimum 50% off, limited-time deal" loading="lazy">
+          </a>
+          <a class="hero-slide" href="#beauty-toys">
+            <img src="assets/hero-toys.webp" width="1599" height="780" alt="Miss Chief by Flipkart — deals on toys and more, up to 60% off on kids RC rock crawler car" loading="lazy">
+          </a>
+        </div>
+
+        <label class="slider-arrow prev arrow-prev-1" for="hero-4"><span class="sr-only">Previous slide</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></label>
+        <label class="slider-arrow next arrow-next-1" for="hero-2"><span class="sr-only">Next slide</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></label>
+
+        <label class="slider-arrow prev arrow-prev-2" for="hero-1"><span class="sr-only">Previous slide</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></label>
+        <label class="slider-arrow next arrow-next-2" for="hero-3"><span class="sr-only">Next slide</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></label>
+
+        <label class="slider-arrow prev arrow-prev-3" for="hero-2"><span class="sr-only">Previous slide</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></label>
+        <label class="slider-arrow next arrow-next-3" for="hero-4"><span class="sr-only">Next slide</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></label>
+
+        <label class="slider-arrow prev arrow-prev-4" for="hero-3"><span class="sr-only">Previous slide</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></label>
+        <label class="slider-arrow next arrow-next-4" for="hero-1"><span class="sr-only">Next slide</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></label>
+
+        <div class="slider-dots">
+          <label for="hero-1"><span class="sr-only">Show slide 1</span></label>
+          <label for="hero-2"><span class="sr-only">Show slide 2</span></label>
+          <label for="hero-3"><span class="sr-only">Show slide 3</span></label>
+          <label for="hero-4"><span class="sr-only">Show slide 4</span></label>
+        </div>
+      </div>
+
+      <!-- Right-hand promo tiles -->
+      <aside class="hero-promos" aria-label="More offers">
+        <a class="promo-tile promo-sunday" href="#fashion" aria-label="Sunday Street — deals starting at ₹29">
+          <img src="assets/promo-sunday.webp" width="918" height="448" alt="">
+        </a>
+        <a class="promo-tile plus-card" href="#top" aria-label="Flipkart Plus — earn 1 SuperCoin for every ₹100 spent">
+          <span class="plus-top">
+            <span class="plus-logo">Flipkart <em>Plus</em></span>
+            <span class="plus-badge"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
+          </span>
+          <span class="plus-kicker">Rewards that add up</span>
+          <span class="plus-headline">1 SuperCoin for every ₹100 spent</span>
+          <span class="plus-cta">Explore Plus <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+      </aside>
+    </section>
+
+    <!-- ===== Best of Electronics ===== -->
+    <section class="section-card container" id="electronics" aria-labelledby="electronics-title">
+      <div class="section-head">
+        <div class="section-heading">
+          <span class="section-icon icon-blue" aria-hidden="true"><svg class="icon"><use href="#i-bolt"/></svg></span>
+          <div>
+            <h2 id="electronics-title">Best of Electronics</h2>
+            <p>Top-rated picks in mobiles, audio, cameras &amp; more</p>
+          </div>
+        </div>
+        <a class="view-all" href="#electronics">View All <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+
+      <div class="product-grid">
+        <a class="product-card" href="#electronics" aria-label="Mivi DuoPods Thunder, 4.2 stars, ₹699, 76% off">
+          <div class="product-media">
+            <span class="tag tag-blue">New Launch</span>
+            <img src="assets/products/earbuds-mivi.webp" width="520" height="493" alt="Mivi DuoPods Thunder true wireless earbuds with charging case" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.2 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(6)</span></div>
+            <h3 class="product-title">Mivi DuoPods Thunder</h3>
+            <p class="product-sub">60H Playtime • BT 5.3 • ENC</p>
+            <div class="price-row"><span class="price">₹699</span><span class="mrp">₹2,999</span><span class="discount">76% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#electronics" aria-label="Noise Evolve Smartwatch, 4.1 stars, ₹2,999, 62% off">
+          <div class="product-media">
+            <span class="tag tag-orange">Bestseller</span>
+            <img src="assets/products/smartwatch-noise.webp" width="520" height="520" alt="Noise Evolve smartwatch with blue strap and AMOLED display" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.1 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(3,248)</span></div>
+            <h3 class="product-title">Noise Evolve Smartwatch</h3>
+            <p class="product-sub">1.46" AMOLED • BT Calling</p>
+            <div class="price-row"><span class="price">₹2,999</span><span class="mrp">₹7,999</span><span class="discount">62% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#electronics" aria-label="Samsung Galaxy Book6 laptop, 4.6 stars, ₹1,04,990, 35% off">
+          <div class="product-media">
+            <img src="assets/products/laptop-samsung.webp" width="416" height="328" alt="Samsung Galaxy Book6 laptop with Galaxy AI" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.6 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(54)</span></div>
+            <h3 class="product-title">Samsung Galaxy Book6</h3>
+            <p class="product-sub">Intel Core 5 • 16GB/512GB</p>
+            <div class="price-row"><span class="price">₹1,04,990</span><span class="mrp">₹1,63,990</span><span class="discount">35% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#electronics" aria-label="boAt Stone 350 Pro Plus speaker, 4.3 stars, ₹1,899, 61% off">
+          <div class="product-media">
+            <img src="assets/products/speaker-boat.webp" width="520" height="520" alt="boAt Stone 350 Pro Plus portable Bluetooth speaker in carbon black" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.3 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(2,09,803)</span></div>
+            <h3 class="product-title">boAt Stone 350 Pro Plus</h3>
+            <p class="product-sub">16W RMS • 8H Battery • TWS</p>
+            <div class="price-row"><span class="price">₹1,899</span><span class="mrp">₹4,990</span><span class="discount">61% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#electronics" aria-label="Canon EOS R50 V mirrorless camera, 4.6 stars, ₹82,990, 13% off">
+          <div class="product-media">
+            <img src="assets/products/camera-canon.webp" width="416" height="267" alt="Canon EOS R50 V mirrorless camera with RF-S lens" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.6 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(68)</span></div>
+            <h3 class="product-title">Canon EOS R50 V</h3>
+            <p class="product-sub">24.2MP APS-C • 4K 60p</p>
+            <div class="price-row"><span class="price">₹82,990</span><span class="mrp">₹94,995</span><span class="discount">13% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#electronics" aria-label="Sony BRAVIA 2 II 43 inch 4K Google TV, 4.7 stars, ₹50,990, 7% off">
+          <div class="product-media">
+            <span class="tag tag-green">Top Rated</span>
+            <img src="assets/products/tv-sony.webp" width="416" height="416" alt="Sony BRAVIA 2 II 43 inch 4K Ultra HD Google TV" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.7 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(36,672)</span></div>
+            <h3 class="product-title">SONY BRAVIA 2 II 43"</h3>
+            <p class="product-sub">4K Ultra HD • Google TV</p>
+            <div class="price-row"><span class="price">₹50,990</span><span class="mrp">₹54,900</span><span class="discount">7% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Promo pair 1 ===== -->
+    <section class="container promo-grid" aria-label="Home and fashion promotions">
+      <a class="promo-banner" href="#home-kitchen" aria-label="Year End Sale — mixer grinders from ₹999 by Bajaj, Bosch and more">
+        <img src="assets/promo-mixer.webp" width="1599" height="780" alt="" loading="lazy">
+      </a>
+      <a class="promo-banner" href="#fashion" aria-label="Campus shoes — crafted to walk, minimum 50% off">
+        <img src="assets/promo-campus.webp" width="1599" height="780" alt="" loading="lazy">
+      </a>
+    </section>
+
+    <!-- ===== Beauty, Food, Toys & More ===== -->
+    <section class="section-card container" id="beauty-toys" aria-labelledby="beauty-title">
+      <div class="section-head">
+        <div class="section-heading">
+          <span class="section-icon icon-pink" aria-hidden="true"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+          <div>
+            <h2 id="beauty-title">Beauty, Food, Toys &amp; More</h2>
+            <p>Little luxuries, playful picks and everyday essentials</p>
+          </div>
+        </div>
+        <a class="view-all" href="#beauty-toys">View All <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+
+      <div class="product-grid">
+        <a class="product-card" href="#beauty-toys" aria-label="Beardo Godfather Perfume, 4.2 stars, ₹480, 60% off">
+          <div class="product-media">
+            <span class="tag tag-orange">Bestseller</span>
+            <img src="assets/products/perfume-beardo.webp" width="512" height="520" alt="Beardo Godfather eau de parfum in a red glass bottle" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.2 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(1,70,416)</span></div>
+            <h3 class="product-title">BEARDO Godfather Perfume</h3>
+            <p class="product-sub">Eau de Parfum • 100 ml</p>
+            <div class="price-row"><span class="price">₹480</span><span class="mrp">₹1,200</span><span class="discount">60% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#beauty-toys" aria-label="Extra Love by Libas embroidered kurta, 4.1 stars, ₹1,287, 69% off">
+          <div class="product-media">
+            <img src="assets/products/kurta-extra.webp" width="390" height="520" alt="Woman wearing a mustard embroidered Chanderi kurta" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.1 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(1,204)</span></div>
+            <h3 class="product-title">Extra Love by Libas Kurta</h3>
+            <p class="product-sub">Chanderi silk • Festive edit</p>
+            <div class="price-row"><span class="price">₹1,287</span><span class="mrp">₹4,199</span><span class="discount">69% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#beauty-toys" aria-label="Barbie Dreamhouse Playset, 4.5 stars, ₹13,684, 40% off">
+          <div class="product-media">
+            <span class="tag tag-yellow">Gift Pick</span>
+            <img src="assets/products/toy-barbie.webp" width="520" height="520" alt="Barbie Dreamhouse pool party dollhouse playset in pink" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.5 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(41)</span></div>
+            <h3 class="product-title">BARBIE Dreamhouse Playset</h3>
+            <p class="product-sub">Pool party playset • Ages 3+</p>
+            <div class="price-row"><span class="price">₹13,684</span><span class="mrp">₹22,999</span><span class="discount">40% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#beauty-toys" aria-label="Pigeon Healthifry digital air fryer, 4.0 stars, ₹2,999, 49% off">
+          <div class="product-media">
+            <span class="tag tag-red">Hot Deal</span>
+            <img src="assets/products/airfryer-pigeon.webp" width="388" height="520" alt="Pigeon Healthifry digital air fryer in dark green" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.0 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(58,418)</span></div>
+            <h3 class="product-title">Pigeon Healthifry Air Fryer</h3>
+            <p class="product-sub">4.2L • 360° air circulation</p>
+            <div class="price-row"><span class="price">₹2,999</span><span class="mrp">₹5,995</span><span class="discount">49% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#beauty-toys" aria-label="Wakefit fitted bedsheet, 4.5 stars, ₹1,399, 40% off">
+          <div class="product-media">
+            <img src="assets/products/bedsheet-wakefit.webp" width="520" height="520" alt="Wakefit geometric printed fitted bedsheet on a neatly made bed" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.5 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(814)</span></div>
+            <h3 class="product-title">Wakefit Fitted Bedsheet</h3>
+            <p class="product-sub">King size • 200 TC cotton</p>
+            <div class="price-row"><span class="price">₹1,399</span><span class="mrp">₹2,332</span><span class="discount">40% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#beauty-toys" aria-label="Mokobara The Transit backpack, 4.4 stars, ₹5,499, 38% off">
+          <div class="product-media">
+            <img src="assets/products/backpack-mokobara.webp" width="390" height="520" alt="Mokobara The Transit black laptop backpack" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.4 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(2,116)</span></div>
+            <h3 class="product-title">Mokobara The Transit Backpack</h3>
+            <p class="product-sub">20L • Padded laptop sleeve</p>
+            <div class="price-row"><span class="price">₹5,499</span><span class="mrp">₹8,999</span><span class="discount">38% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Fashion Top Deals ===== -->
+    <section class="section-card container" id="fashion" aria-labelledby="fashion-title">
+      <div class="section-head">
+        <div class="section-heading">
+          <span class="section-icon icon-orange" aria-hidden="true"><svg class="icon"><use href="#i-shirt"/></svg></span>
+          <div>
+            <h2 id="fashion-title">Fashion Top Deals</h2>
+            <p>Fresh fits, festive edits and everyday favourites</p>
+          </div>
+        </div>
+        <a class="view-all" href="#fashion">View All <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+
+      <div class="product-grid">
+        <a class="product-card" href="#fashion" aria-label="Puma Zarsun sneakers, 4.3 stars, ₹2,159, 55% off">
+          <div class="product-media">
+            <span class="tag tag-pink">Trending</span>
+            <img src="assets/products/sneaker-puma-zarsun.webp" width="390" height="520" alt="Puma Zarsun white and beige sneakers" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.3 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(1,842)</span></div>
+            <h3 class="product-title">PUMA Zarsun Sneakers</h3>
+            <p class="product-sub">Lightweight • Cushioned sole</p>
+            <div class="price-row"><span class="price">₹2,159</span><span class="mrp">₹4,799</span><span class="discount">55% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#fashion" aria-label="Banarasi jacquard saree, 4.1 stars, ₹631, 51% off">
+          <div class="product-media">
+            <img src="assets/products/saree-banarasi.webp" width="347" height="520" alt="Woman wearing a mustard Banarasi jacquard saree" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.1 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(876)</span></div>
+            <h3 class="product-title">Banarasi Jacquard Saree</h3>
+            <p class="product-sub">Mustard • Woven Banarasi</p>
+            <div class="price-row"><span class="price">₹631</span><span class="mrp">₹1,299</span><span class="discount">51% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#fashion" aria-label="Lois Caron Day and Date watch, 4.2 stars, ₹298, 83% off">
+          <div class="product-media">
+            <span class="tag tag-red">Min 83% Off</span>
+            <img src="assets/products/watch-loiscaron.webp" width="379" height="520" alt="LOIS CARON stainless steel analog watch with green dial" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.2 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(12,480)</span></div>
+            <h3 class="product-title">LOIS CARON Day &amp; Date Watch</h3>
+            <p class="product-sub">Stainless steel • Green dial</p>
+            <div class="price-row"><span class="price">₹298</span><span class="mrp">₹1,799</span><span class="discount">83% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#fashion" aria-label="Libas printed cotton kurta, 4.1 stars, ₹589, 73% off">
+          <div class="product-media">
+            <img src="assets/products/kurta-libas.webp" width="390" height="520" alt="Woman wearing a pink printed LIBAS straight kurta" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.1 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(2,630)</span></div>
+            <h3 class="product-title">LIBAS Printed Cotton Kurta</h3>
+            <p class="product-sub">Pink • Straight fit • Cotton</p>
+            <div class="price-row"><span class="price">₹589</span><span class="mrp">₹2,249</span><span class="discount">73% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#fashion" aria-label="The Man Company perfume gift set, 4.2 stars, ₹398, 60% off">
+          <div class="product-media">
+            <span class="tag tag-orange">Bestseller</span>
+            <img src="assets/products/perfume-mancompany.webp" width="520" height="520" alt="The Man Company Blanc, Night, Fire and Oud perfume gift set" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.2 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(35,438)</span></div>
+            <h3 class="product-title">THE MAN COMPANY Perfume Set</h3>
+            <p class="product-sub">Blanc, Night, Fire &amp; Oud</p>
+            <div class="price-row"><span class="price">₹398</span><span class="mrp">₹996</span><span class="discount">60% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#fashion" aria-label="Skybags Vesper 40 litre backpack, 4.3 stars, ₹1,149, 65% off">
+          <div class="product-media">
+            <img src="assets/products/backpack-skybags.webp" width="390" height="520" alt="Skybags Vesper black and green 40 litre laptop backpack" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.3 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(8,214)</span></div>
+            <h3 class="product-title">SKYBAGS Vesper Backpack</h3>
+            <p class="product-sub">40L • Laptop compartment</p>
+            <div class="price-row"><span class="price">₹1,149</span><span class="mrp">₹3,300</span><span class="discount">65% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Promo pair 2 ===== -->
+    <section class="container promo-grid" aria-label="Home and beauty promotions">
+      <a class="promo-banner" href="#home-kitchen" aria-label="Aquaguard water purifiers — 2 year filter life, from ₹8,500">
+        <img src="assets/promo-aquaguard.webp" width="1599" height="780" alt="" loading="lazy">
+      </a>
+      <a class="promo-banner promo-fogg" href="#beauty-toys" aria-label="Fogg F20 eau de parfum — up to 30% off on floral, fruity fragrances">
+        <img src="assets/promo-fogg.webp" width="756" height="604" alt="" loading="lazy">
+        <span class="fogg-overlay">
+          <span class="fogg-kicker">Fogg F20 · Eau de Parfum</span>
+          <span class="fogg-title">Up to 30% off</span>
+          <span class="fogg-sub">A fresh, fruity floral scent for every day</span>
+          <span class="fogg-link">Shop fragrances <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- ===== Home & Kitchen Essentials ===== -->
+    <section class="section-card container" id="home-kitchen" aria-labelledby="home-title">
+      <div class="section-head">
+        <div class="section-heading">
+          <span class="section-icon icon-green" aria-hidden="true"><svg class="icon"><use href="#i-home"/></svg></span>
+          <div>
+            <h2 id="home-title">Home &amp; Kitchen Essentials</h2>
+            <p>Smart appliances and comfort picks for every corner of your home</p>
+          </div>
+        </div>
+        <a class="view-all" href="#home-kitchen">View All <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+
+      <div class="product-grid">
+        <a class="product-card" href="#home-kitchen" aria-label="Samsung 301 litre double door refrigerator, 4.3 stars, ₹36,990, 17% off">
+          <div class="product-media">
+            <img src="assets/products/fridge-samsung.webp" width="312" height="416" alt="Samsung 301 litre frost-free double door refrigerator in silver" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.3 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(23,027)</span></div>
+            <h3 class="product-title">Samsung 301L Double Door Fridge</h3>
+            <p class="product-sub">301L • Frost-free • 5-in-1</p>
+            <div class="price-row"><span class="price">₹36,990</span><span class="mrp">₹44,999</span><span class="discount">17% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#home-kitchen" aria-label="LG 7 kg front load washing machine, 4.4 stars, ₹28,990, 27% off">
+          <div class="product-media">
+            <span class="tag tag-green">Top Rated</span>
+            <img src="assets/products/washer-lg.webp" width="312" height="416" alt="LG 7 kg front load washing machine with steam wash" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.4 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(22,819)</span></div>
+            <h3 class="product-title">LG 7kg Front Load Washer</h3>
+            <p class="product-sub">7kg • 5 Star • Steam wash</p>
+            <div class="price-row"><span class="price">₹28,990</span><span class="mrp">₹40,190</span><span class="discount">27% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#home-kitchen" aria-label="Philips NA130/00 air fryer, 4.4 stars, ₹6,861, 23% off">
+          <div class="product-media">
+            <span class="tag tag-orange">Bestseller</span>
+            <img src="assets/products/airfryer-philips.webp" width="520" height="480" alt="Philips NA130/00 6.2 litre air fryer in black" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.4 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(5,525)</span></div>
+            <h3 class="product-title">PHILIPS NA130/00 Air Fryer</h3>
+            <p class="product-sub">6.2L • 1700W • Rapid Air</p>
+            <div class="price-row"><span class="price">₹6,861</span><span class="mrp">₹8,995</span><span class="discount">23% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#home-kitchen" aria-label="Butterfly Plus 750 watt mixer grinder, 4.3 stars, ₹3,299, 49% off">
+          <div class="product-media">
+            <img src="assets/products/mixer-butterfly.webp" width="416" height="195" alt="Butterfly Plus 750 watt mixer grinder with five jars" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.3 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(2,49,490)</span></div>
+            <h3 class="product-title">Butterfly Plus Mixer Grinder</h3>
+            <p class="product-sub">750W • 5 jars • 2-yr warranty</p>
+            <div class="price-row"><span class="price">₹3,299</span><span class="mrp">₹6,499</span><span class="discount">49% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#home-kitchen" aria-label="Voltas Beko 20 litre solo microwave oven, 4.4 stars, ₹5,669, 16% off">
+          <div class="product-media">
+            <img src="assets/products/microwave-voltas.webp" width="312" height="416" alt="Voltas Beko 20 litre solo microwave oven" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.4 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(4,610)</span></div>
+            <h3 class="product-title">Voltas Beko 20L Microwave</h3>
+            <p class="product-sub">20L • 700W • Jog dial</p>
+            <div class="price-row"><span class="price">₹5,669</span><span class="mrp">₹6,800</span><span class="discount">16% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+
+        <a class="product-card" href="#home-kitchen" aria-label="Prestige PKOSS 1.5 litre electric kettle, 4.2 stars, ₹663, 54% off">
+          <div class="product-media">
+            <img src="assets/products/kettle-prestige.webp" width="482" height="520" alt="Prestige PKOSS 1.5 litre stainless steel electric kettle" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="rating-row"><span class="rating-chip">4.2 <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="rating-count">(1,73,404)</span></div>
+            <h3 class="product-title">Prestige PKOSS Electric Kettle</h3>
+            <p class="product-sub">1.5L • 1500W • Auto cut-off</p>
+            <div class="price-row"><span class="price">₹663</span><span class="mrp">₹1,445</span><span class="discount">54% off</span></div>
+            <span class="explore-btn">Explore Now <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <a class="back-to-top" href="#top">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+    Back to top
+  </a>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3>About</h3>
+        <ul>
+          <li><a href="#top">Contact Us</a></li>
+          <li><a href="#top">About Us</a></li>
+          <li><a href="#top">Careers</a></li>
+          <li><a href="#top">Flipkart Stories</a></li>
+          <li><a href="#top">Press</a></li>
+          <li><a href="#top">Corporate Information</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Group Companies</h3>
+        <ul>
+          <li><a href="#top">Myntra</a></li>
+          <li><a href="#top">Shopsy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Help</h3>
+        <ul>
+          <li><a href="#top">Payments</a></li>
+          <li><a href="#top">Shipping</a></li>
+          <li><a href="#top">Cancellation &amp; Returns</a></li>
+          <li><a href="#top">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Consumer Policy</h3>
+        <ul>
+          <li><a href="#top">Cancellation &amp; Returns</a></li>
+          <li><a href="#top">Terms Of Use</a></li>
+          <li><a href="#top">Security</a></li>
+          <li><a href="#top">Privacy</a></li>
+          <li><a href="#top">Sitemap</a></li>
+          <li><a href="#top">Grievance Redressal</a></li>
+          <li><a href="#top">EPR Compliance</a></li>
+          <li><a href="#top">FSSAI Food Safety Connect App</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-address">
+        <h3>Mail Us:</h3>
+        <address>
+          Flipkart Internet Private Limited,<br>
+          Buildings Alyssa, Begonia &amp; Clove Embassy Tech Village,<br>
+          Outer Ring Road, Devarabeesanahalli Village,<br>
+          Bengaluru, 560103, Karnataka, India
+        </address>
+      </div>
+      <div class="footer-col footer-address">
+        <h3>Registered Office Address:</h3>
+        <address>
+          Flipkart Internet Private Limited,<br>
+          Buildings Alyssa, Begonia &amp; Clove Embassy Tech Village,<br>
+          Outer Ring Road, Devarabeesanahalli Village,<br>
+          Bengaluru, 560103, Karnataka, India<br>
+          CIN: U51109KA2012PTC066107<br>
+          Telephone: <a href="tel:+914445614700">044-45614700</a> / <a href="tel:+914467415800">044-67415800</a>
+        </address>
+      </div>
+    </div>
+
+    <div class="container footer-social">
+      <span>Follow us on</span>
+      <a href="#top" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+      <a href="#top" aria-label="X (formerly Twitter)"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></a>
+      <a href="#top" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg></a>
+      <a href="#top" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <nav class="footer-bottom-links" aria-label="Seller and support links">
+          <a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>Become a Seller</a>
+          <a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-megaphone"/></svg>Advertise</a>
+          <a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg>Gift Cards</a>
+          <a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>Help Center</a>
+        </nav>
+        <div class="footer-payments" aria-label="Accepted payment methods">
+          <span>UPI</span><span>Visa</span><span>Mastercard</span><span>RuPay</span><span>Net Banking</span><span>COD</span>
+        </div>
+        <p class="footer-copy">© 2007-2026 Flipkart.com <span aria-hidden="true">•</span> Built with HTML &amp; CSS</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
